@@ -1,0 +1,255 @@
+[2026-02-26T14:55:39.301+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-02-26T14:55:39.308+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [queued]>
+[2026-02-26T14:55:39.310+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [queued]>
+[2026-02-26T14:55:39.310+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 3
+[2026-02-26T14:55:39.314+0000] {taskinstance.py:2889} INFO - Executing <Task(PythonOperator): etl_to_clickhouse> on 2026-02-25 03:00:00+00:00
+[2026-02-26T14:55:39.318+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'bionicpro_reports_etl', 'etl_to_clickhouse', 'scheduled__2026-02-25T03:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/bionicpro_reports_etl.py', '--cfg-path', '/tmp/tmpffcpy8i8']
+[2026-02-26T14:55:39.320+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask etl_to_clickhouse
+[2026-02-26T14:55:39.321+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=173) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-02-26T14:55:39.321+0000] {standard_task_runner.py:72} INFO - Started process 174 to run task
+[2026-02-26T14:55:39.346+0000] {task_command.py:467} INFO - Running <TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [running]> on host 66f73fbfbbbd
+[2026-02-26T14:55:39.388+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='bionicpro_reports_etl' AIRFLOW_CTX_TASK_ID='etl_to_clickhouse' AIRFLOW_CTX_EXECUTION_DATE='2026-02-25T03:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-02-25T03:00:00+00:00'
+[2026-02-26T14:55:39.389+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-02-26T14:55:39.406+0000] {connection.py:531} ERROR - Unable to retrieve connection from secrets backend (EnvironmentVariablesBackend). Checking subsequent secrets backend.
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/crypto.py", line 86, in get_fernet
+    [Fernet(fernet_part.encode("utf-8")) for fernet_part in fernet_key.split(",")]
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/cryptography/fernet.py", line 40, in __init__
+    raise ValueError(
+ValueError: Fernet key must be 32 url-safe base64-encoded bytes.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/connection.py", line 526, in get_connection_from_secrets
+    conn = secrets_backend.get_connection(conn_id=conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/secrets/base_secrets.py", line 116, in get_connection
+    return self.deserialize_connection(conn_id=conn_id, value=value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/secrets/base_secrets.py", line 70, in deserialize_connection
+    return Connection(conn_id=conn_id, uri=value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 4, in __init__
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/state.py", line 481, in _initialize_instance
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+    compat.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/orm/state.py", line 479, in _initialize_instance
+    return manager.original_init(*mixed[1:], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/connection.py", line 169, in __init__
+    self._parse_from_uri(uri)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/connection.py", line 256, in _parse_from_uri
+    self.password = unquote(uri_parts.password) if uri_parts.password else uri_parts.password
+    ^^^^^^^^^^^^^
+  File "<string>", line 1, in __set__
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/connection.py", line 350, in set_password
+    fernet = get_fernet()
+             ^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/crypto.py", line 90, in get_fernet
+    raise AirflowException(f"Could not create Fernet object: {value_error}")
+airflow.exceptions.AirflowException: Could not create Fernet object: Fernet key must be 32 url-safe base64-encoded bytes.
+[2026-02-26T14:55:39.416+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/bionicpro_reports_etl.py", line 28, in _etl_load
+    crm_rows = crm.get_records("SELECT username, email FROM customers")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 358, in get_records
+    return self.run(sql=sql, parameters=parameters, handler=fetch_all_handler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 494, in run
+    with self._create_autocommit_connection(autocommit) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 618, in _create_autocommit_connection
+    with closing(self.get_conn()) as conn:
+                 ^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/postgres/hooks/postgres.py", line 157, in get_conn
+    conn = deepcopy(self.connection)
+                    ^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 212, in connection
+    self._connection = self.get_connection(self.get_conn_id())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/hooks/base.py", line 83, in get_connection
+    conn = Connection.get_connection_from_secrets(conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/connection.py", line 537, in get_connection_from_secrets
+    raise AirflowNotFoundException(f"The conn_id `{conn_id}` isn't defined")
+airflow.exceptions.AirflowNotFoundException: The conn_id `crm_postgres` isn't defined
+[2026-02-26T14:55:39.420+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=bionicpro_reports_etl, task_id=etl_to_clickhouse, run_id=scheduled__2026-02-25T03:00:00+00:00, execution_date=20260225T030000, start_date=20260226T145539, end_date=20260226T145539
+[2026-02-26T14:55:39.425+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-02-26T14:55:39.425+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 2 for task etl_to_clickhouse (The conn_id `crm_postgres` isn't defined; 174)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/bionicpro_reports_etl.py", line 28, in _etl_load
+    crm_rows = crm.get_records("SELECT username, email FROM customers")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 358, in get_records
+    return self.run(sql=sql, parameters=parameters, handler=fetch_all_handler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 494, in run
+    with self._create_autocommit_connection(autocommit) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 618, in _create_autocommit_connection
+    with closing(self.get_conn()) as conn:
+                 ^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/postgres/hooks/postgres.py", line 157, in get_conn
+    conn = deepcopy(self.connection)
+                    ^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 212, in connection
+    self._connection = self.get_connection(self.get_conn_id())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/hooks/base.py", line 83, in get_connection
+    conn = Connection.get_connection_from_secrets(conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/connection.py", line 537, in get_connection_from_secrets
+    raise AirflowNotFoundException(f"The conn_id `{conn_id}` isn't defined")
+airflow.exceptions.AirflowNotFoundException: The conn_id `crm_postgres` isn't defined
+[2026-02-26T14:55:39.459+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-02-26T14:55:39.468+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-02-26T14:55:39.468+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-02-26T17:14:20.055+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-02-26T17:14:20.061+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [queued]>
+[2026-02-26T17:14:20.064+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [queued]>
+[2026-02-26T17:14:20.064+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 3
+[2026-02-26T17:14:20.068+0000] {taskinstance.py:2889} INFO - Executing <Task(PythonOperator): etl_to_clickhouse> on 2026-02-25 03:00:00+00:00
+[2026-02-26T17:14:20.071+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'bionicpro_reports_etl', 'etl_to_clickhouse', 'scheduled__2026-02-25T03:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/bionicpro_reports_etl.py', '--cfg-path', '/tmp/tmpmpdjhvnk']
+[2026-02-26T17:14:20.074+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=172) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-02-26T17:14:20.075+0000] {standard_task_runner.py:72} INFO - Started process 173 to run task
+[2026-02-26T17:14:20.075+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask etl_to_clickhouse
+[2026-02-26T17:14:20.101+0000] {task_command.py:467} INFO - Running <TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [running]> on host b942d0bef6ce
+[2026-02-26T17:14:20.138+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='bionicpro_reports_etl' AIRFLOW_CTX_TASK_ID='etl_to_clickhouse' AIRFLOW_CTX_EXECUTION_DATE='2026-02-25T03:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-02-25T03:00:00+00:00'
+[2026-02-26T17:14:20.139+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-02-26T17:14:20.152+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-02-26T17:14:20.152+0000] {base.py:84} INFO - Retrieving connection 'telemetry_postgres'
+[2026-02-26T17:14:20.155+0000] {sql.py:553} INFO - Running statement: 
+        SELECT
+          username,
+          (event_time AT TIME ZONE 'UTC')::date AS day,
+          COUNT(*)::int AS events,
+          AVG(signal_quality)::float AS avg_signal_quality
+        FROM telemetry_events
+        GROUP BY username, (event_time AT TIME ZONE 'UTC')::date
+        ORDER BY username, day
+        , parameters: None
+[2026-02-26T17:14:20.157+0000] {sql.py:562} INFO - Rows affected: 6
+[2026-02-26T17:14:20.169+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-02-26T17:14:20.174+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-02-26T17:14:20.174+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=bionicpro_reports_etl, task_id=etl_to_clickhouse, run_id=scheduled__2026-02-25T03:00:00+00:00, execution_date=20260225T030000, start_date=20260226T171420, end_date=20260226T171420
+[2026-02-26T17:14:20.215+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-02-26T17:14:20.225+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-02-26T17:14:20.225+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-02-26T17:26:50.177+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-02-26T17:26:50.183+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [queued]>
+[2026-02-26T17:26:50.185+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [queued]>
+[2026-02-26T17:26:50.186+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 3
+[2026-02-26T17:26:50.189+0000] {taskinstance.py:2889} INFO - Executing <Task(PythonOperator): etl_to_clickhouse> on 2026-02-25 03:00:00+00:00
+[2026-02-26T17:26:50.198+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'bionicpro_reports_etl', 'etl_to_clickhouse', 'scheduled__2026-02-25T03:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/bionicpro_reports_etl.py', '--cfg-path', '/tmp/tmpp1x440tg']
+[2026-02-26T17:26:50.201+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask etl_to_clickhouse
+[2026-02-26T17:26:50.201+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=173) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-02-26T17:26:50.202+0000] {standard_task_runner.py:72} INFO - Started process 174 to run task
+[2026-02-26T17:26:50.225+0000] {task_command.py:467} INFO - Running <TaskInstance: bionicpro_reports_etl.etl_to_clickhouse scheduled__2026-02-25T03:00:00+00:00 [running]> on host 601ba7a14164
+[2026-02-26T17:26:50.261+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='bionicpro_reports_etl' AIRFLOW_CTX_TASK_ID='etl_to_clickhouse' AIRFLOW_CTX_EXECUTION_DATE='2026-02-25T03:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-02-25T03:00:00+00:00'
+[2026-02-26T17:26:50.262+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-02-26T17:26:50.323+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-02-26T17:26:50.324+0000] {base.py:84} INFO - Retrieving connection 'telemetry_postgres'
+[2026-02-26T17:26:50.338+0000] {sql.py:553} INFO - Running statement: 
+        SELECT
+          username,
+          (event_time AT TIME ZONE 'UTC')::date AS day,
+          COUNT(*)::int AS events,
+          AVG(signal_quality)::float AS avg_signal_quality
+        FROM telemetry_events
+        GROUP BY username, (event_time AT TIME ZONE 'UTC')::date
+        ORDER BY username, day
+        , parameters: None
+[2026-02-26T17:26:50.347+0000] {sql.py:562} INFO - Rows affected: 6
+[2026-02-26T17:26:50.390+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-02-26T17:26:50.396+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-02-26T17:26:50.396+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=bionicpro_reports_etl, task_id=etl_to_clickhouse, run_id=scheduled__2026-02-25T03:00:00+00:00, execution_date=20260225T030000, start_date=20260226T172650, end_date=20260226T172650
+[2026-02-26T17:26:50.425+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-02-26T17:26:50.442+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-02-26T17:26:50.443+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

@@ -1,0 +1,62 @@
+{
+  "realm": "reports-realm",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "user", "description": "Regular user role" },
+      { "name": "administrator", "description": "Administrator role" },
+      { "name": "prothetic_user", "description": "Prothetic user role with report access" }
+    ]
+  },
+  "users": [
+    {
+      "username": "prothetic1",
+      "enabled": true,
+      "email": "prothetic1@example.com",
+      "firstName": "Prothetic",
+      "lastName": "One",
+      "credentials": [{ "type": "password", "value": "prothetic123", "temporary": false }],
+      "realmRoles": ["prothetic_user"]
+    },
+    {
+      "username": "prothetic2",
+      "enabled": true,
+      "email": "prothetic2@example.com",
+      "firstName": "Prothetic",
+      "lastName": "Two",
+      "credentials": [{ "type": "password", "value": "prothetic123", "temporary": false }],
+      "realmRoles": ["prothetic_user"]
+    },
+    {
+      "username": "prothetic3",
+      "enabled": true,
+      "email": "prothetic3@example.com",
+      "firstName": "Prothetic",
+      "lastName": "Three",
+      "credentials": [{ "type": "password", "value": "prothetic123", "temporary": false }],
+      "realmRoles": ["prothetic_user"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "reports-frontend",
+      "name": "reports-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:3000/*", "http://127.0.0.1:3000/*"],
+      "webOrigins": ["http://localhost:3000", "http://127.0.0.1:3000"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    },
+    {
+      "clientId": "reports-api",
+      "name": "reports-api",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false
+    }
+  ]
+}
